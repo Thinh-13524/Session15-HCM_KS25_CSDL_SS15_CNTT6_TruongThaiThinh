@@ -105,11 +105,11 @@ CREATE TRIGGER tg_log_grade_update
 AFTER UPDATE ON grades
 FOR EACH ROW
 BEGIN
-	IF OLD.score != NEW.score THEN
-    INSERT INTO grade_log(student_id, old_score, new_score,change_date) VALUES 
-    (OLD.student_id, OLD.old_score, NEW.new_score, NOW());
-	END IF;
-END//
+    IF OLD.score <> NEW.score THEN
+	INSERT INTO grade_log (student_id, old_score, new_score, change_date)
+	VALUES (OLD.student_id, OLD.score, NEW.score, NOW());
+    END IF;
+END;
 DELIMITER ;
 
 DELIMITER //
